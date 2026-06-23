@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "mining-news-mcp": {
+      "transport": "sse",
+      "url": "http://localhost:8001/sse",
+      "description": "Mining news search via RSS feeds (Mining.com etc.)"
+    },
+    "mineral-pdf-mcp": {
+      "transport": "sse",
+      "url": "http://localhost:8002/sse",
+      "description": "Mineral resource PDF extraction (NI 43-101 / JORC reports)"
+    },
+    "lme-price-mcp": {
+      "transport": "sse",
+      "url": "http://localhost:8003/sse",
+      "description": "Commodity price & trend data (LME metals, lithium)"
+    }
+  }
+}

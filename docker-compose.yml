@@ -1,0 +1,53 @@
+version: "3.9"
+
+services:
+  # -----------------------------------------------------------------------
+  # MCP Server #1 — Mining News (RSS)
+  # -----------------------------------------------------------------------
+  mining-news-mcp:
+    build: .
+    container_name: mining-news-mcp
+    working_dir: /app
+    command: python servers/news_server.py
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8001/sse', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # -----------------------------------------------------------------------
+  # MCP Server #2 — Mineral PDF Extraction
+  # -----------------------------------------------------------------------
+  mineral-pdf-mcp:
+    build: .
+    container_name: mineral-pdf-mcp
+    working_dir: /app
+    command: python servers/pdf_server.py
+    ports:
+      - "8002:8002"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8002/sse', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # -----------------------------------------------------------------------
+  # MCP Server #3 — LME Commodity Prices
+  # -----------------------------------------------------------------------
+  lme-price-mcp:
+    build: .
+    container_name: lme-price-mcp
+    working_dir: /app
+    command: python servers/price_server.py
+    ports:
+      - "8003:8003"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8003/sse', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
